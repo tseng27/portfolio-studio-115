@@ -8,6 +8,7 @@ const icons = old.match(/(?:<symbol id="i[\s\S]*?<\/symbol>)+/)[0]
 const credit = old.match(/<\/script>(<!--[\s\S]*-->)<\/body>/)[1]
 fs.writeFileSync('index.html', read('src/base.html')
   .replace('/*APP*/', () => read('src/ui.js'))
+  .replace('/*BOOK*/', () => read('src/book.js'))
   .replace('/*ART*/', () => read('src/art.js'))
   .replace('<!--ICONS-->', () => icons)
   .replace('<!--CREDIT-->', () => credit))
